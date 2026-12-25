@@ -77,7 +77,7 @@ const pair = async (): Promise<void> => {
   const { device } = await inquirer.prompt<{ device: DiscoveredDevice | null }>(
     [
       {
-        type: "list",
+        type: "select",
         name: "device",
         message: "Which TV to pair with?",
         choices,
