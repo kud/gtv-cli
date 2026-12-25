@@ -62,7 +62,7 @@ const switchDevice = async (target?: string): Promise<void> => {
 
   const { host } = await inquirer.prompt<{ host: string }>([
     {
-      type: "list",
+      type: "select",
       name: "host",
       message: "Switch to which TV?",
       default: current?.host,

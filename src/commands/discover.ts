@@ -41,7 +41,7 @@ const discover = async (
         : await inquirer
             .prompt<{ device: string }>([
               {
-                type: "list",
+                type: "select",
                 name: "device",
                 message: "Which TV do you want to use?",
                 choices: found.map((d) => ({
