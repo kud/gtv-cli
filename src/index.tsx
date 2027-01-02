@@ -13,6 +13,7 @@ import { debug } from "./commands/debug.js"
 import { switchDevice, listPairedDevices } from "./commands/devices.js"
 import { launch, appsMenu } from "./commands/apps.js"
 import { prefs } from "./commands/prefs.js"
+import { useSharedHelp } from "./help.js"
 import {
   sendKey,
   listDevices,
@@ -29,6 +30,8 @@ const { version } = JSON.parse(
 ) as { version: string }
 
 const program = new Command()
+useSharedHelp(program)
+program
   .name("gtv")
   .description("Control your Google TV")
   .version(version)
@@ -39,6 +42,8 @@ program.hook("preAction", () => {
   if (program.opts()["debug"]) setDebug(true)
 })
 
+program.commandsGroup("Devices:")
+
 program
   .command("pair")
   .description("Pair or re-pair with your Google TV")
@@ -46,6 +51,7 @@ program
 
 program
   .command("unpair")
+  .helpGroup("Destructive:")
   .description("Forget the saved Google TV pairing")
   .option("-y, --yes", "Unpair without prompting")
   .action(async (opts: { yes?: boolean }) => {
@@ -127,6 +133,8 @@ const key = (name: string) => async (): Promise<void> => {
   await sendKey(k)
 }
 
+program.commandsGroup("Remote keys:")
+
 program.command("home").description("Go home").action(key("home"))
 program.command("back").description("Go back").action(key("back"))
 program.command("up").description("D-pad up").action(key("up"))
@@ -159,22 +167,6 @@ program
   })
 
 program
-  .command("app")
-  .argument("<name|url>", "App name (e.g. netflix) or a deep link / URL")
-  .description("Launch an app by name or deep link")
-  .action(launch)
-
-program
-  .command("apps")
-  .description("Pick an app to launch from a menu")
-  .action(appsMenu)
-
-program
-  .command("prefs")
-  .description("Edit preferences: icon style, app visibility and order")
-  .action(prefs)
-
-program
   .command("key")
   .argument("<name>", "Key name")
   .description(`Send a key by name. Available: ${Object.keys(KEYS).join(", ")}`)
@@ -188,6 +180,28 @@ program
     }
     await sendKey(keyCode)
   })
+
+program.commandsGroup("Apps:")
+
+program
+  .command("app")
+  .argument("<name|url>", "App name (e.g. netflix) or a deep link / URL")
+  .description("Launch an app by name or deep link")
+  .action(launch)
+
+program
+  .command("apps")
+  .description("Pick an app to launch from a menu")
+  .action(appsMenu)
+
+program.commandsGroup("Settings:")
+
+program
+  .command("prefs")
+  .description("Edit preferences: icon style, app visibility and order")
+  .action(prefs)
+
+program.helpCommand(true)
 
 const ensurePaired = async (): Promise<boolean> => {
   if (readConfig()) return true
