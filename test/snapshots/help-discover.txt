@@ -1,0 +1,13 @@
+gtv discover · Scan network for Google TV devices
+
+Usage
+  direct       gtv discover [options]
+
+Options
+  -s, --select        Select and save a TV as default
+  -t, --timeout <ms>  Scan duration in ms (default: "5000")
+  -h, --help          show this help
+
+Examples
+  gtv discover --select
+  gtv discover --timeout 10000 · scan for longer

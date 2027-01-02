@@ -1,0 +1,65 @@
+gtv · Control your Google TV
+
+Usage
+  direct       gtv [options] [command]
+  interactive  gtv · opens the fullscreen remote, pairing first if needed
+
+Devices
+  pair                Pair or re-pair with your Google TV
+  discover [options]  Scan network for Google TV devices
+  status              Check Google TV pairing and connectivity
+  doctor              Run detailed Google TV diagnostics
+  debug               Stream live protocol logs (open a TV text field to see
+                      IME)
+  devices             List paired Google TVs
+  switch [device]     Switch the active Google TV
+
+Destructive
+  unpair [options]  Forget the saved Google TV pairing
+
+Remote keys
+  home          Go home
+  back          Go back
+  up            D-pad up
+  down          D-pad down
+  left          D-pad left
+  right         D-pad right
+  select        Select / OK
+  power         Toggle power
+  play          Play / Pause
+  stop          Stop
+  next          Next track
+  prev          Previous track
+  fwd           Fast forward
+  rwd           Rewind
+  mute          Toggle mute
+  menu          Open menu
+  search        Open search
+  input         Switch input
+  sleep         Sleep
+  wakeup        Wake up
+  vol <action>  Volume control
+  key <name>    Send a key by name. Available: home, back, power, up, down,
+                left, right, select, play, stop, next, prev, fwd, rwd, vol-up,
+                vol-down, mute, menu, search, sleep, wakeup, input, enter,
+                channel-up, channel-down, info, guide, settings
+
+Apps
+  app <name|url>  Launch an app by name or deep link
+  apps            Pick an app to launch from a menu
+
+Settings
+  prefs           Edit preferences: icon style, app visibility and order
+  help [command]  display help for command
+
+Options
+  -V, --version  output the version number
+  -d, --debug    Stream verbose protocol logs
+  -h, --help     show this help
+
+Examples
+  gtv discover --select · find a TV and save it
+  gtv pair
+  gtv app netflix
+  gtv vol up
+  gtv --debug status · with protocol logs
